@@ -1,4 +1,5 @@
-package org.example.model;
+
+package org.gestortiendasurbano.model;
 
 public abstract class Producto {
     private int id;
