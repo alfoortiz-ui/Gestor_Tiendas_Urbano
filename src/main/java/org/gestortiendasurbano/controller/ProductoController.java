@@ -6,9 +6,10 @@ import org.gestortiendasurbano.model.Producto;
 import org.gestortiendasurbano.model.PrendaInferior;
 import org.gestortiendasurbano.model.PrendaExterior;
 import org.gestortiendasurbano.model.PrendaSuperior;
-import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.beans.property.SimpleStringProperty;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
