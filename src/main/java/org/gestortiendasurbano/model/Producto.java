@@ -3,6 +3,7 @@ package org.gestortiendasurbano.model;
 
 public abstract class Producto {
     private int id;
+    private String sku;
     private String nombre;
     private double precio;
     private int stock;
@@ -10,8 +11,9 @@ public abstract class Producto {
     public Producto() {
     }
 
-    public Producto(int id, String nombre, double precio, int stock) {
+    public Producto(int id, String sku, String nombre, double precio, int stock) {
         this.id = id;
+        this.sku = sku;
         this.nombre = nombre;
         this.precio = precio;
         this.stock = stock;
@@ -19,6 +21,14 @@ public abstract class Producto {
 
     public int getId() {
         return id;
+    }
+
+    public String getSku() {
+        return sku;
+    }
+
+    public void setSku(String sku) {
+        this.sku = sku;
     }
 
     public void setId(int id) {

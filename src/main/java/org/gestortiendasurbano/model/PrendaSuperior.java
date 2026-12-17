@@ -2,9 +2,9 @@ package org.gestortiendasurbano.model;
 
 
 
-public class PrendaSuperior extends Producto {
+public class PrendaSuperior extends Producto implements Calculable {
 
-    private static final double FACTOR_MARGEN = 1.60;
+    private String talla;
 
     private String tipoCuello;
     private String tipoManga;
@@ -12,25 +12,38 @@ public class PrendaSuperior extends Producto {
     public PrendaSuperior() {
     }
 
-    public PrendaSuperior(int id, String nombre, double precio, int stock, String tipoCuello, String tipoManga) {
-        super(id, nombre, precio, stock);
+    public PrendaSuperior(int id, String sku, String nombre, double precio, int stock, String talla, String tipoCuello, String tipoManga) {
+        super(id, sku, nombre, precio, stock);
+        setTalla(talla);
         setTipoCuello(tipoCuello);
         setTipoManga(tipoManga);
     }
 
-    public String getTipoCuello() { return tipoCuello; }
+    public String getTalla() { return talla; }
 
-    public void setTipoCuello(String tipoCuello) { this.tipoCuello = tipoCuello; }
+    public void setTalla(String talla) { this.talla = talla; }
 
-    public String getTipoManga() { return tipoManga; }
-
-    public void setTipoManga(String tipoManga) { this.tipoManga = tipoManga; }
-
-    //@Override
-    public double calcularPrecioVenta() {
-        return Math.round(getPrecio() * FACTOR_MARGEN);
+    public String getTipoCuello() {
+        return tipoCuello;
     }
 
-    //@Override
+    public void setTipoCuello(String tipoCuello) {
+        this.tipoCuello = tipoCuello;
+    }
+
+    public String getTipoManga() {
+        return tipoManga;
+    }
+
+    public void setTipoManga(String tipoManga) {
+        this.tipoManga = tipoManga;
+    }
+
+    @Override
+    public double calcularPrecioVenta() {
+        return getPrecio();
+    }
+
+    @Override
     public String getTipo() { return "Prenda Superior"; }
 }
