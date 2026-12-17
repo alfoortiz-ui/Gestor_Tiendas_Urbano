@@ -23,16 +23,16 @@ public abstract class Producto {
         return id;
     }
 
+    public void setId(int id) {
+        this.id = id;
+    }
+
     public String getSku() {
         return sku;
     }
 
     public void setSku(String sku) {
         this.sku = sku;
-    }
-
-    public void setId(int id) {
-        this.id = id;
     }
 
     public String getNombre() {

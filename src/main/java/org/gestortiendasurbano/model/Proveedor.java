@@ -20,7 +20,7 @@ public class Proveedor {
         return idProveedor;
     }
 
-    public voidProveedor setidProveedor(int idProveedor) {
+    public void setidProveedor(int idProveedor) {
         this.idProveedor = idProveedor;
     }
 
@@ -28,7 +28,7 @@ public class Proveedor {
         return nombreProveedor;
     }
 
-    public voidProveedor setnombreProveedor(String nombreProveedor) {
+    public void setnombreProveedor(String nombreProveedor) {
         this.nombreProveedor = nombreProveedor;
     }
 
@@ -36,7 +36,7 @@ public class Proveedor {
         return correoProveedor;
     }
 
-    public voidProveedor setcorreoProveedor(String correoProveedor) {
+    public void setcorreoProveedor(String correoProveedor) {
         this.correoProveedor = correoProveedor;
     }
 
@@ -44,7 +44,7 @@ public class Proveedor {
         return telefonoProveedor;
     }
 
-    public voidProveedor settelefonoProveedor(String telefonoProveedor) {
+    public void settelefonoProveedor(String telefonoProveedor) {
         this.telefonoProveedor = telefonoProveedor;
     }
 }
