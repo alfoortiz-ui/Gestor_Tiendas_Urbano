@@ -5,105 +5,178 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane styleClass="root" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.gestorproductosfx.controller.ProductoController">
+<BorderPane prefHeight="720.0" prefWidth="1120.0" styleClass="root" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.gestortiendasurbano.controller.ProductoController">
     <top>
         <VBox alignment="CENTER" spacing="5" styleClass="header">
-            <padding><Insets bottom="18" left="24" right="24" top="22" /></padding>
-            <Label styleClass="title" text="Gestor Tiendas Urbano" textFill="#cd44ff">
-            <font>
-               <Font size="27.0" />
-            </font></Label>
-            <Label styleClass="subtitle" text="Administración de productos · JavaFX + MySQL" />
+            <padding><Insets bottom="14" left="24" right="24" top="18" /></padding>
+            <Label styleClass="title" text="Gestor de productos y stock- Tiendas Urbano" textFill="#cd44ff">
+                <font>
+                    <Font size="27.0" />
+                </font>
+            </Label>
+            <Label styleClass="subtitle" text="Administración de inventario · JavaFX + MySQL" />
         </VBox>
     </top>
-	<left>
-		<VBox alignment="TOP_LEFT" prefHeight="761.0" prefWidth="266.0" spacing="12">
-            <HBox spacing="15.0">
-               <children>
-                  <ComboBox fx:id="cmbTipoPrenda" prefWidth="150.0" promptText="Tipo de Producto" />
-               </children>
-            </HBox>
-            <Label text="Información General del producto">
-            <font>
-               <Font size="14.0" />
-            </font>
-         </Label>
-			<VBox spacing="6" HBox.hgrow="ALWAYS">
-				<Label text="Nombre" />
-				<TextField fx:id="txtNombre" promptText="Nombre del producto" />
-            </VBox>
-            <VBox prefWidth="170" spacing="6">
-                <Label text="Precio" />
-                <TextField fx:id="txtPrecio" promptText="Ej. 19990.00" />
-            </VBox>
-            <VBox prefWidth="130" spacing="6">
-                <Label text="Stock" />
-                <TextField fx:id="txtStock" promptText="Ej. 10" />
-            </VBox>
-         <TitledPane animated="false" text="Prenda Superior">
-           <content>
-             <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="115.0" prefWidth="265.0">
-                  <children>
-                     <Label layoutX="14.0" layoutY="17.0" text="Tipo cuello" />
-                     <TextField fx:id="txtTipoCuello" layoutX="80.0" layoutY="13.0" prefHeight="26.0" prefWidth="55.0" promptText="En V" />
-                     <Label layoutX="14.0" layoutY="54.0" text="Tipo Manga" />
-                     <TextField fx:id="txtTipoManga" layoutX="80.0" layoutY="50.0" prefHeight="26.0" prefWidth="59.0" promptText="Corta" />
-                  </children>
-               </AnchorPane>
-           </content>
-         </TitledPane>
-         <TitledPane animated="false" prefHeight="108.0" prefWidth="254.0" text="Prenda Exterior">
-           <content>
-             <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="101.0" prefWidth="265.0">
-                  <children>
-                     <Label layoutX="14.0" layoutY="18.0" text="Talla" />
-                     <TextField fx:id="txtTalla" layoutX="67.0" layoutY="17.0" prefHeight="25.0" prefWidth="46.0" promptText="Ej. XL" />
-                     <TextField fx:id="txtMaterial" layoutX="64.0" layoutY="53.0" prefHeight="25.0" prefWidth="98.0" promptText="Ej. Algodon" />
-                     <Label layoutX="14.0" layoutY="57.0" text="Material" />
-                  </children>
-               </AnchorPane>
-           </content>
-         </TitledPane>
-         <TitledPane animated="false" prefHeight="101.0" prefWidth="266.0" text="Prenda Exterior">
-            <content>
-               <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="99.0" prefWidth="251.0">
-                  <children>
-                     <Label layoutX="14.0" layoutY="18.0" text="Talla" />
-                     <TextField fx:id="txtTalla1" layoutX="67.0" layoutY="17.0" prefHeight="25.0" prefWidth="46.0" promptText="Ej. XL" />
-                     <TextField fx:id="txtMaterial1" layoutX="64.0" layoutY="53.0" prefHeight="25.0" prefWidth="98.0" promptText="Ej. Algodon" />
-                     <Label layoutX="14.0" layoutY="57.0" text="Material" />
-                  </children>
-               </AnchorPane>
-            </content>
-         </TitledPane>
- 
-            <HBox spacing="10">
-                <Button onAction="#guardarProducto" styleClass="primary-button" text="Guardar" />
-                <Button onAction="#actualizarProducto" text="Actualizar" />
-                <Button onAction="#limpiar" text="Limpiar" />
-            </HBox>
-         <TextField fx:id="txtId" prefHeight="25.0" prefWidth="46.0" promptText="Ej. XL" />
-         <Label text="Nombre" />
 
-		</VBox>
-	</left>
+    <left>
+        <ScrollPane fitToWidth="true" prefWidth="310.0">
+            <content>
+                <VBox alignment="TOP_LEFT" spacing="10">
+                    <padding><Insets bottom="16" left="16" right="16" top="14" /></padding>
+
+                    <Label styleClass="section-title" text="Datos del Producto">
+                        <font><Font name="System Bold" size="14.0" /></font>
+                    </Label>
+
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Tipo de Producto" />
+                            <ComboBox fx:id="cmbTipoPrenda" maxWidth="Infinity" promptText="Seleccione tipo" />
+                        </VBox>
+                        <VBox prefWidth="65.0" spacing="4">
+                            <Label text="ID" />
+                            <TextField fx:id="txtId" editable="false" promptText="Auto" />
+                        </VBox>
+                    </HBox>
+
+                    <VBox spacing="4">
+                        <Label text="SKU (Ej. URB-TOP-0001)" />
+                        <TextField fx:id="txtSku" />
+                    </VBox>
+
+                    <VBox spacing="4">
+                        <Label text="Nombre" />
+                        <TextField fx:id="txtNombre" promptText="Nombre del producto" />
+                    </VBox>
+
+                    <HBox spacing="10">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Costo ($)" />
+                            <TextField fx:id="txtPrecio" promptText="Ej. 10000" />
+                        </VBox>
+                        <VBox prefWidth="100.0" spacing="4">
+                            <Label text="Stock" />
+                            <TextField fx:id="txtStock" promptText="Ej. 15" />
+                        </VBox>
+                    </HBox>
+
+                    <TitledPane fx:id="paneSuperior" animated="false" text="Prenda Superior">
+                        <content>
+                            <GridPane hgap="8" vgap="8">
+                                <padding><Insets bottom="8" left="8" right="8" top="8" /></padding>
+                                <Label text="Talla:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                <TextField fx:id="txtTallaSuperior" promptText="S, M, L, XL" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                <Label text="Tipo cuello:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                <TextField fx:id="txtTipoCuello" promptText="Redondo, En V." GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                <Label text="Tipo manga:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                <TextField fx:id="txtTipoManga" promptText="Corta, Larga, Sin mangas" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <columnConstraints>
+                           <ColumnConstraints />
+                           <ColumnConstraints />
+                        </columnConstraints>
+                        <rowConstraints>
+                           <RowConstraints />
+                           <RowConstraints />
+                           <RowConstraints />
+                        </rowConstraints>
+                            </GridPane>
+                        </content>
+                    </TitledPane>
+
+                    <TitledPane fx:id="paneExterior" animated="false" text="Prenda Exterior">
+                        <content>
+                            <GridPane hgap="8" vgap="8">
+                                <padding><Insets bottom="8" left="8" right="8" top="8" /></padding>
+                                <Label text="Talla:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                <TextField fx:id="txtTallaExterior" promptText="S, M, L, XL" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                <Label text="Material:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                <TextField fx:id="txtMaterialExterior" promptText="Algodón, Poliéster, Mezclilla" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                <Label text="Nivel abrigo:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                <TextField fx:id="txtNivelAbrigo" promptText="Ligero, Medio, Alto" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <columnConstraints>
+                           <ColumnConstraints />
+                           <ColumnConstraints />
+                        </columnConstraints>
+                        <rowConstraints>
+                           <RowConstraints />
+                           <RowConstraints />
+                           <RowConstraints />
+                        </rowConstraints>
+                            </GridPane>
+                        </content>
+                    </TitledPane>
+
+                    <TitledPane fx:id="paneInferior" animated="false" text="Prenda Inferior">
+                        <content>
+                            <GridPane hgap="8" vgap="8">
+                                <padding><Insets bottom="8" left="8" right="8" top="8" /></padding>
+                                <Label text="Talla (N°):" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                <TextField fx:id="txtTallaInferior" promptText="Ej. 38, 40, 42" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                <Label text="Tipo prenda:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                <TextField fx:id="txtTipoPrenda" promptText="Jeans, Pantalón, Falda" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                <Label text="Tipo corte:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                <TextField fx:id="txtTipoCorte" promptText="Recto, Skinny, Wide" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <columnConstraints>
+                           <ColumnConstraints />
+                           <ColumnConstraints />
+                        </columnConstraints>
+                        <rowConstraints>
+                           <RowConstraints />
+                           <RowConstraints />
+                           <RowConstraints />
+                        </rowConstraints>
+                            </GridPane>
+                        </content>
+                    </TitledPane>
+
+                    <HBox spacing="8">
+                        <Button onAction="#guardarProducto" styleClass="primary-button" text="Guardar" />
+                        <Button onAction="#actualizarProducto" text="Actualizar" />
+                        <Button onAction="#limpiar" text="Limpiar" />
+                    </HBox>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </left>
+
     <center>
-        <VBox spacing="14">
-            <padding><Insets bottom="20" left="24" right="24" top="20" /></padding>
-            <Label styleClass="section-title" text="Listado de productos" />
+        <VBox spacing="12">
+            <padding><Insets bottom="16" left="18" right="18" top="14" /></padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label styleClass="section-title" text="Listado de productos">
+                    <font><Font name="System Bold" size="15.0" /></font>
+                </Label>
+                <Region HBox.hgrow="ALWAYS" />
+                <Label text="Buscar:" />
+                <TextField fx:id="txtBuscar" prefWidth="260.0" promptText="Filtrar por SKU, nombre o tipo..." />
+            </HBox>
+
             <TableView fx:id="tablaProductos" VBox.vgrow="ALWAYS">
                 <columns>
-                    <TableColumn fx:id="colId" prefWidth="75" text="ID" />
-                    <TableColumn fx:id="colNombre" prefWidth="177.59998321533203" text="Nombre" />
-                    <TableColumn fx:id="colPrecio" prefWidth="332.7999572753906" text="Precio" />
-                    <TableColumn fx:id="colStock" prefWidth="120" text="Stock" />
-               <TableColumn fx:id="colTipo" prefWidth="120" text="Tipo" />
+                    <TableColumn fx:id="colId" prefWidth="45.0" text="ID" />
+                    <TableColumn fx:id="colSku" prefWidth="115.0" text="SKU" />
+                    <TableColumn fx:id="colNombre" prefWidth="170.0" text="Nombre" />
+                    <TableColumn fx:id="colTipo" prefWidth="120.0" text="Tipo" />
+                    <TableColumn fx:id="colPrecio" prefWidth="85.0" text="Costo" />
+                    <TableColumn fx:id="colPrecioVenta" prefWidth="105.0" text="Precio Venta" />
+                    <TableColumn fx:id="colStock" prefWidth="65.0" text="Stock" />
+                    <TableColumn fx:id="colEstado" prefWidth="95.0" text="Estado" />
                 </columns>
             </TableView>
-            
-            <Label fx:id="lblEstado" styleClass="status" text="Conectando con la base de datos..." />
+
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Button onAction="#seleccionarProducto" text="Seleccionar para editar" />
                 <Button onAction="#eliminarProducto" styleClass="danger-button" text="Eliminar" />
-         <Button mnemonicParsing="false" onAction="#seleccionarProducto" text="Seleccionar" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="lblEstado" styleClass="status" text="Conectando con la base de datos..." />
+            </HBox>
         </VBox>
     </center>
 </BorderPane>

@@ -1,7 +1,7 @@
 
 package org.gestortiendasurbano.model;
 
-public abstract class Producto {
+public abstract class Producto implements Calculable {
     private int id;
     private String sku;
     private String nombre;
@@ -19,6 +19,10 @@ public abstract class Producto {
         this.stock = stock;
     }
 
+    public double calcularPrecioVenta(double porcentajeDescuento) {
+        double precioBase = calcularPrecioVenta();
+        return Math.round(precioBase * (1 - (porcentajeDescuento / 100.0)));
+    }
     public int getId() {
         return id;
     }

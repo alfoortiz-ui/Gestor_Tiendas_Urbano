@@ -41,7 +41,7 @@ public class PrendaSuperior extends Producto implements Calculable {
 
     @Override
     public double calcularPrecioVenta() {
-        return getPrecio();
+        return Math.round(getPrecio() * 1.60);
     }
 
     @Override
