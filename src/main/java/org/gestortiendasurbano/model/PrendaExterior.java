@@ -33,7 +33,7 @@ public class PrendaExterior extends Producto implements Calculable {
 
     @Override
     public double calcularPrecioVenta() {
-        return Math.round(getPrecio() * 1.80);
+        return Math.round(getCostoAdquisicion() * 1.80);
     }
 
     @Override

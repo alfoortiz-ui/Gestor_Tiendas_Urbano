@@ -5,9 +5,6 @@ import org.gestortiendasurbano.model.Producto;
 import org.gestortiendasurbano.model.PrendaSuperior;
 import org.gestortiendasurbano.model.PrendaExterior;
 import org.gestortiendasurbano.model.PrendaInferior;
-import org.gestortiendasurbano.model.Proveedor;
-import org.gestortiendasurbano.model.Calculable;
-import org.gestortiendasurbano.database.DatabaseConnection;
 import org.gestortiendasurbano.dao.ProductoDao;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -49,6 +46,9 @@ public class ProductoController {
     @FXML private TextField txtTipoCorte;
 
     @FXML private Label lblEstado;
+    @FXML private TitledPane paneSuperior;
+    @FXML private TitledPane paneExterior;
+    @FXML private TitledPane paneInferior;
 
     private final ProductoDao productoDao = new ProductoDao();
     private final ObservableList<Producto> listaProductos = FXCollections.observableArrayList();
@@ -57,13 +57,17 @@ public class ProductoController {
     @FXML
     public void initialize() {
         cmbTipoPrenda.getItems().addAll("Superior", "Exterior", "Inferior");
+        cmbTipoPrenda.setOnAction(event -> actualizarPanelesTipo());
         colId.setCellValueFactory(new PropertyValueFactory<>("id"));
         colSku.setCellValueFactory(new PropertyValueFactory<>("sku"));
         colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
         colPrecio.setCellValueFactory(new PropertyValueFactory<>("precio"));
-        colPrecioVenta.setCellValueFactory(new PropertyValueFactory<>("precioVenta"));
+        colPrecioVenta.setCellValueFactory(cellData -> new javafx.beans.property.SimpleDoubleProperty(
+                cellData.getValue().calcularPrecioVenta()).asObject());
         colStock.setCellValueFactory(new PropertyValueFactory<>("stock"));
-        colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
+        colEstado.setCellValueFactory(cellData -> new SimpleStringProperty(
+                cellData.getValue().getStock() == 0 ? "Agotado" :
+                        cellData.getValue().getStock() <= 5 ? "Bajo stock" : "Disponible"));
         colTipo.setCellValueFactory(cellData -> {
             Producto prod = cellData.getValue();
             String tipo = "";
@@ -79,6 +83,7 @@ public class ProductoController {
         });
 
         tablaProductos.setItems(getProductos());
+        actualizarPanelesTipo();
         cargarProductos();
     }
 
@@ -88,7 +93,7 @@ public class ProductoController {
     public void cargarProductos() {
         try {
             listaProductos.setAll(productoDao.listarTodos());
-            lblEstado.setText("Productos cargados" + getProductos().size());
+            lblEstado.setText("Productos cargados: " + getProductos().size());
 
         } catch (PersistenciaException e) {
             mostrarError("No fue posible cargar los productos. revisar conexion a mySQl", e);
@@ -100,14 +105,18 @@ public class ProductoController {
 
 
     private void mostrarError(String mensaje, Exception e) {
+        lblEstado.setText(mensaje + " " + (e.getMessage() == null ? "" : e.getMessage()));
+        lblEstado.getStyleClass().remove("status-success");
+        if (!lblEstado.getStyleClass().contains("status-error")) lblEstado.getStyleClass().add("status-error");
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Error");
         alert.setHeaderText(mensaje);
-        alert.setContentText(e.getMessage());
+        alert.setContentText(e.getMessage() == null ? "Ocurrió un error inesperado." : e.getMessage());
         alert.showAndWait();
-        lblEstado.setText("Se produjo un error. Revisa la conexión.");
-        e.printStackTrace();
+        lblEstado.requestLayout();
     }
+
+
     @FXML
     private void  seleccionarProducto() {
         Producto seleccionado = tablaProductos.getSelectionModel().getSelectedItem();
@@ -120,6 +129,8 @@ public class ProductoController {
             return;
         }
         txtId.setText(String.valueOf(seleccionado.getId()));
+        txtSku.setEditable(false);
+        cmbTipoPrenda.setDisable(true);
         txtSku.setText(seleccionado.getSku());
         txtNombre.setText(seleccionado.getNombre());
         txtPrecio.setText(String.valueOf(seleccionado.getPrecio()));
@@ -166,62 +177,89 @@ public class ProductoController {
     }
 
         @FXML
-        private void guardarProducto() throws SQLException {
-        String sku = txtSku.getText();
-        String nombre = txtNombre.getText();
-        double precio = Double.parseDouble(txtPrecio.getText());
-        int stock = Integer.parseInt(txtStock.getText());
+        private void guardarProducto() {
+        try {
+        String sku = txtSku.getText().trim();
+        String nombre = txtNombre.getText().trim();
+        if (sku.isEmpty() || nombre.isEmpty()) throw new IllegalArgumentException("Ingresa el SKU y el nombre.");
+        if (cmbTipoPrenda.getValue() == null) throw new IllegalArgumentException("Selecciona el tipo de prenda.");
+        double precio = Double.parseDouble(txtPrecio.getText().trim());
+        int stock = Integer.parseInt(txtStock.getText().trim());
+        if (precio <= 0) throw new IllegalArgumentException("El costo de adquisición debe ser mayor que cero.");
+        if (stock < 0) throw new IllegalArgumentException("El stock no puede ser negativo.");
 
         if (cmbTipoPrenda.getValue().equals("Superior")) {
             String talla = txtTallaSuperior.getText();
             String cuello = txtTipoCuello.getText();
             String manga = txtTipoManga.getText();
+            validarAtributos(talla, cuello, manga);
             PrendaSuperior s = new PrendaSuperior(0, sku, nombre, precio, stock, talla, cuello, manga);
             productoDao.insertar(s);
         } else if (cmbTipoPrenda.getValue().equals("Exterior")) {
             String talla = txtTallaExterior.getText();
             String material = txtMaterialExterior.getText();
             String abrigo = txtNivelAbrigo.getText();
+            validarAtributos(talla, material, abrigo);
             PrendaExterior e = new PrendaExterior(0, sku, nombre, precio, stock, talla, material, abrigo);
             productoDao.insertar(e);
         } else {
             int talla = Integer.parseInt(txtTallaInferior.getText());
+            if (talla <= 0) throw new IllegalArgumentException("La talla inferior debe ser un número mayor que cero.");
             String tipoPrenda = txtTipoPrenda.getText();
             String corte = txtTipoCorte.getText();
+            validarAtributos(tipoPrenda, corte);
             PrendaInferior i = new PrendaInferior(0, sku, nombre, precio, stock, talla, tipoPrenda, corte);
             productoDao.insertar(i);
         }
         cargarProductos();
+        mostrarExito("Producto guardado correctamente.");
+        } catch (SQLException | IllegalArgumentException e) {
+            mostrarError("No se pudo guardar el producto. Revisa los datos ingresados.", e);
+        }
     }
 
     @FXML
-    private void actualizarProducto() throws SQLException {
+    private void actualizarProducto() {
+        try {
+        if (tablaProductos.getSelectionModel().getSelectedItem() == null) throw new IllegalArgumentException("Selecciona un producto antes de actualizar.");
+        if (cmbTipoPrenda.getValue() == null) throw new IllegalArgumentException("Selecciona el tipo de prenda.");
         int id = Integer.parseInt(txtId.getText());
         String sku = txtSku.getText();
         String nombre = txtNombre.getText();
         double precio = Double.parseDouble(txtPrecio.getText());
         int stock = Integer.parseInt(txtStock.getText());
+        if (nombre.trim().isEmpty()) throw new IllegalArgumentException("Ingresa el nombre del producto.");
+        if (precio <= 0) throw new IllegalArgumentException("El costo de adquisición debe ser mayor que cero.");
+        if (stock < 0) throw new IllegalArgumentException("El stock no puede ser negativo.");
 
         if (cmbTipoPrenda.getValue().equals("Superior")) {
             String talla = txtTallaSuperior.getText();
             String cuello = txtTipoCuello.getText();
             String manga = txtTipoManga.getText();
+            validarAtributos(talla, cuello, manga);
             PrendaSuperior s = new PrendaSuperior(id, sku, nombre, precio, stock, talla, cuello, manga);
             productoDao.actualizar(s);
         } else if (cmbTipoPrenda.getValue().equals("Exterior")) {
             String talla = txtTallaExterior.getText();
             String material = txtMaterialExterior.getText();
             String abrigo = txtNivelAbrigo.getText();
+            validarAtributos(talla, material, abrigo);
             PrendaExterior e = new PrendaExterior(id, sku, nombre, precio, stock, talla, material, abrigo);
             productoDao.actualizar(e);
         } else {
             int talla = Integer.parseInt(txtTallaInferior.getText());
+            if (talla <= 0) throw new IllegalArgumentException("La talla inferior debe ser un número mayor que cero.");
             String tipoPrenda = txtTipoPrenda.getText();
             String corte = txtTipoCorte.getText();
+            validarAtributos(tipoPrenda, corte);
             PrendaInferior i = new PrendaInferior(id, sku, nombre, precio, stock, talla, tipoPrenda, corte);
             productoDao.actualizar(i);
         }
         cargarProductos();
+        mostrarExito("Producto actualizado correctamente.");
+        } catch (SQLException | IllegalArgumentException e) {
+            mostrarError("No se pudo actualizar el producto. Revisa los datos ingresados.", e);
+        }
     }
 
     @FXML
@@ -242,5 +280,32 @@ public class ProductoController {
         txtTipoCorte.clear();
         cmbTipoPrenda.setValue(null);
         tablaProductos.getSelectionModel().clearSelection();
+        txtSku.setEditable(true);
+        cmbTipoPrenda.setDisable(false);
+        actualizarPanelesTipo();
+    }
+
+    private void actualizarPanelesTipo() {
+        String tipo = cmbTipoPrenda.getValue();
+        paneSuperior.setDisable(!"Superior".equals(tipo));
+        paneExterior.setDisable(!"Exterior".equals(tipo));
+        paneInferior.setDisable(!"Inferior".equals(tipo));
+        paneSuperior.setExpanded("Superior".equals(tipo));
+        paneExterior.setExpanded("Exterior".equals(tipo));
+        paneInferior.setExpanded("Inferior".equals(tipo));
+    }
+
+    private void validarAtributos(String... valores) {
+        for (String valor : valores) {
+            if (valor == null || valor.trim().isEmpty()) {
+                throw new IllegalArgumentException("Completa todos los atributos de la prenda seleccionada.");
+            }
+        }
+    }
+
+    private void mostrarExito(String mensaje) {
+        lblEstado.setText(mensaje);
+        lblEstado.getStyleClass().remove("status-error");
+        if (!lblEstado.getStyleClass().contains("status-success")) lblEstado.getStyleClass().add("status-success");
     }
 }

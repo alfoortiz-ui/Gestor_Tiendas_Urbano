@@ -5,17 +5,17 @@ public abstract class Producto implements Calculable {
     private int id;
     private String sku;
     private String nombre;
-    private double precio;
+    private double costoAdquisicion;
     private int stock;
 
     public Producto() {
     }
 
-    public Producto(int id, String sku, String nombre, double precio, int stock) {
+    public Producto(int id, String sku, String nombre, double costoAdquisicion, int stock) {
         this.id = id;
         this.sku = sku;
         this.nombre = nombre;
-        this.precio = precio;
+        this.costoAdquisicion = costoAdquisicion;
         this.stock = stock;
     }
 
@@ -48,11 +48,18 @@ public abstract class Producto implements Calculable {
     }
 
     public double getPrecio() {
-        return precio;
+        return costoAdquisicion;
     }
 
     public void setPrecio(double precio) {
-        this.precio = precio;
+        setCostoAdquisicion(precio);
+    }
+
+    public double getCostoAdquisicion() { return costoAdquisicion; }
+
+    public void setCostoAdquisicion(double costoAdquisicion) {
+        if (costoAdquisicion <= 0) throw new IllegalArgumentException("El costo de adquisición debe ser mayor que cero.");
+        this.costoAdquisicion = costoAdquisicion;
     }
 
     public int getStock() {

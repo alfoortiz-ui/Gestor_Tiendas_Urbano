@@ -29,7 +29,7 @@ public class ProductoDao {
                             rs.getInt("id"),
                             rs.getString("sku"),
                             rs.getString("nombre"),
-                            rs.getDouble("precio"),
+                            rs.getDouble("costo_adquisicion"),
                             rs.getInt("stock"),
                             rs.getString("talla"),
                             rs.getString("tipo_cuello"),
@@ -41,7 +41,7 @@ public class ProductoDao {
                             rs.getInt("id"),
                             rs.getString("sku"),
                             rs.getString("nombre"),
-                            rs.getDouble("precio"),
+                            rs.getDouble("costo_adquisicion"),
                             rs.getInt("stock"),
                             rs.getString("talla"),
                             rs.getString("material_exterior"),
@@ -53,7 +53,7 @@ public class ProductoDao {
                             rs.getInt("id"),
                             rs.getString("sku"),
                             rs.getString("nombre"),
-                            rs.getDouble("precio"),
+                            rs.getDouble("costo_adquisicion"),
                             rs.getInt("stock"),
                             rs.getInt("talla"),
                             rs.getString("tipo_prenda"),
@@ -71,7 +71,7 @@ public class ProductoDao {
     public void insertar(Producto producto) throws SQLException {
         if (producto instanceof PrendaSuperior) {
             PrendaSuperior sup = (PrendaSuperior) producto;
-            String sql = "INSERT INTO producto(sku, nombre, precio, stock, talla, tipo_cuello, tipo_manga, id_tipo) VALUES (?,?,?,?,?,?,?,?)";
+            String sql = "INSERT INTO producto(sku, nombre, costo_adquisicion, stock, talla, tipo_cuello, tipo_manga, id_tipo) VALUES (?,?,?,?,?,?,?,?)";
             Connection con = DatabaseConnection.getConnection();
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1, sup.getSku());
@@ -85,7 +85,7 @@ public class ProductoDao {
             ps.executeUpdate();
         } else if (producto instanceof PrendaExterior) {
             PrendaExterior ext = (PrendaExterior) producto;
-            String sql = "INSERT INTO producto(sku, nombre, precio, stock, talla, material_exterior, nivel_abrigo, id_tipo) VALUES (?,?,?,?,?,?,?,?)";
+            String sql = "INSERT INTO producto(sku, nombre, costo_adquisicion, stock, talla, material_exterior, nivel_abrigo, id_tipo) VALUES (?,?,?,?,?,?,?,?)";
             Connection con = DatabaseConnection.getConnection();
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1, ext.getSku());
@@ -99,7 +99,7 @@ public class ProductoDao {
             ps.executeUpdate();
         } else if (producto instanceof PrendaInferior) {
             PrendaInferior inf = (PrendaInferior) producto;
-            String sql = "INSERT INTO producto(sku, nombre, precio, stock, talla, tipo_prenda, tipo_corte, id_tipo) VALUES (?,?,?,?,?,?,?,?)";
+            String sql = "INSERT INTO producto(sku, nombre, costo_adquisicion, stock, talla, tipo_prenda, tipo_corte, id_tipo) VALUES (?,?,?,?,?,?,?,?)";
             Connection con = DatabaseConnection.getConnection();
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1, inf.getSku());
@@ -117,7 +117,7 @@ public class ProductoDao {
     public void actualizar(Producto producto) throws SQLException {
         if (producto instanceof PrendaSuperior) {
             PrendaSuperior sup = (PrendaSuperior) producto;
-            String sql = "UPDATE producto SET sku=?, nombre=?, precio=?, stock=?, talla=?, tipo_cuello=?, tipo_manga=?, id_tipo=1 WHERE id=?";
+            String sql = "UPDATE producto SET sku=?, nombre=?, costo_adquisicion=?, stock=?, talla=?, tipo_cuello=?, tipo_manga=?, material_exterior=NULL, nivel_abrigo=NULL, tipo_prenda=NULL, tipo_corte=NULL, id_tipo=1 WHERE id=?";
             Connection con = DatabaseConnection.getConnection();
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1, sup.getSku());
@@ -131,7 +131,7 @@ public class ProductoDao {
             ps.executeUpdate();
         } else if (producto instanceof PrendaExterior) {
             PrendaExterior ext = (PrendaExterior) producto;
-            String sql = "UPDATE producto SET sku=?, nombre=?, precio=?, stock=?, talla=?, material_exterior=?, nivel_abrigo=?, id_tipo=2 WHERE id=?";
+            String sql = "UPDATE producto SET sku=?, nombre=?, costo_adquisicion=?, stock=?, talla=?, material_exterior=?, nivel_abrigo=?, tipo_cuello=NULL, tipo_manga=NULL, tipo_prenda=NULL, tipo_corte=NULL, id_tipo=2 WHERE id=?";
             Connection con = DatabaseConnection.getConnection();
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1, ext.getSku());
@@ -145,7 +145,7 @@ public class ProductoDao {
             ps.executeUpdate();
         } else if (producto instanceof PrendaInferior) {
             PrendaInferior inf = (PrendaInferior) producto;
-            String sql = "UPDATE producto SET sku=?, nombre=?, precio=?, stock=?, talla=?, tipo_prenda=?, tipo_corte=?, id_tipo=3 WHERE id=?";
+            String sql = "UPDATE producto SET sku=?, nombre=?, costo_adquisicion=?, stock=?, talla=?, tipo_prenda=?, tipo_corte=?, tipo_cuello=NULL, tipo_manga=NULL, material_exterior=NULL, nivel_abrigo=NULL, id_tipo=3 WHERE id=?";
             Connection con = DatabaseConnection.getConnection();
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1, inf.getSku());
@@ -172,3 +172,4 @@ public class ProductoDao {
         }
     }
 }
+

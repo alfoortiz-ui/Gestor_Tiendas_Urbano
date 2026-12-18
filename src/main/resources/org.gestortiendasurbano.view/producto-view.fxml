@@ -5,11 +5,11 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane prefHeight="720.0" prefWidth="1120.0" styleClass="root" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.gestortiendasurbano.controller.ProductoController">
+<BorderPane prefHeight="720.0" prefWidth="1120.0" stylesheets="@styles.css" styleClass="root" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.gestortiendasurbano.controller.ProductoController">
     <top>
         <VBox alignment="CENTER" spacing="5" styleClass="header">
             <padding><Insets bottom="14" left="24" right="24" top="18" /></padding>
-            <Label styleClass="title" text="Gestor de productos y stock- Tiendas Urbano" textFill="#cd44ff">
+            <Label styleClass="title" text="Gestor de productos · Tiendas Urbano">
                 <font>
                     <Font size="27.0" />
                 </font>
@@ -51,7 +51,7 @@
 
                     <HBox spacing="10">
                         <VBox spacing="4" HBox.hgrow="ALWAYS">
-                            <Label text="Costo ($)" />
+                            <Label text="Costo de adquisición (CLP)" />
                             <TextField fx:id="txtPrecio" promptText="Ej. 10000" />
                         </VBox>
                         <VBox prefWidth="100.0" spacing="4">
@@ -164,8 +164,8 @@
                     <TableColumn fx:id="colSku" prefWidth="115.0" text="SKU" />
                     <TableColumn fx:id="colNombre" prefWidth="170.0" text="Nombre" />
                     <TableColumn fx:id="colTipo" prefWidth="120.0" text="Tipo" />
-                    <TableColumn fx:id="colPrecio" prefWidth="85.0" text="Costo" />
-                    <TableColumn fx:id="colPrecioVenta" prefWidth="105.0" text="Precio Venta" />
+                    <TableColumn fx:id="colPrecio" prefWidth="120.0" text="Costo adquisición (CLP)" />
+                    <TableColumn fx:id="colPrecioVenta" prefWidth="130.0" text="Precio venta sugerido (CLP)" />
                     <TableColumn fx:id="colStock" prefWidth="65.0" text="Stock" />
                     <TableColumn fx:id="colEstado" prefWidth="95.0" text="Estado" />
                 </columns>

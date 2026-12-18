@@ -1,4 +1,4 @@
-
+﻿
 -- DROP DATABASE tiendas_urbano;
 CREATE DATABASE tiendas_urbano;
 
@@ -8,7 +8,7 @@ CREATE TABLE producto (
                           id INT PRIMARY KEY AUTO_INCREMENT,
                           sku VARCHAR(15) NOT NULL UNIQUE,
                           nombre VARCHAR(100) NOT NULL,
-                          precio DECIMAL(10,2) NOT NULL,
+                          costo_adquisicion DECIMAL(10,2) NOT NULL,
                           stock INT NOT NULL,
                           talla VARCHAR(10),
                           tipo_cuello VARCHAR(20),
@@ -33,7 +33,7 @@ INSERT INTO tipo (nombre) VALUES ('PRENDA_SUPERIOR');
 INSERT INTO tipo (nombre) VALUES ('PRENDA_EXTERIOR');
 INSERT INTO tipo (nombre) VALUES ('PRENDA_INFERIOR');
 
-INSERT INTO producto (sku, nombre, precio, stock, talla, tipo_cuello, tipo_manga, material_exterior, nivel_abrigo, tipo_prenda, tipo_corte, id_tipo) VALUES
+INSERT INTO producto (sku, nombre, costo_adquisicion, stock, talla, tipo_cuello, tipo_manga, material_exterior, nivel_abrigo, tipo_prenda, tipo_corte, id_tipo) VALUES
 -- Prendas Superiores (id_tipo = 1)
 ('URB-TOP-0001', 'Polera Básica Algodón', 8500, 15, 'M', 'Redondo', 'Corta', NULL, NULL, NULL, NULL, 1),
 ('URB-TOP-0002', 'Blusa Satinada Oficina', 14990, 4, 'S', 'Camisero', 'Larga', NULL, NULL, NULL, NULL, 1),
