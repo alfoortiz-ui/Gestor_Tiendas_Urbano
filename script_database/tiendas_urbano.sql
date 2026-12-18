@@ -1,3 +1,4 @@
+
 -- DROP DATABASE tiendas_urbano;
 CREATE DATABASE tiendas_urbano;
 
