@@ -9,13 +9,14 @@ import org.gestortiendasurbano.dao.ProductoDao;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
-
-
 import java.sql.SQLException;
+import java.util.Locale;
 public class ProductoController {
     @FXML private TableView<Producto> tablaProductos;
     @FXML private TableColumn<Producto, Integer> colId;
@@ -30,6 +31,7 @@ public class ProductoController {
     @FXML private ComboBox<String> cmbTipoPrenda;
     @FXML private TextField txtId;
     @FXML private TextField txtSku;
+    @FXML private TextField txtBuscar;
     @FXML private TextField txtNombre;
     @FXML private TextField txtPrecio;
     @FXML private TextField txtStock;
@@ -82,7 +84,26 @@ public class ProductoController {
             return new SimpleStringProperty(tipo);
         });
 
-        tablaProductos.setItems(getProductos());
+        FilteredList<Producto> productosFiltrados = new FilteredList<>(listaProductos, producto -> true);
+
+        txtBuscar.textProperty().addListener((observable, textoAnterior, textoNuevo) -> {
+            productosFiltrados.setPredicate(producto -> {
+                if (textoNuevo == null || textoNuevo.trim().isEmpty()) {
+                    return true;
+                }
+
+                String filtro = textoNuevo.trim().toLowerCase(Locale.ROOT);
+                String sku = producto.getSku() == null ? "" : producto.getSku().toLowerCase(Locale.ROOT);
+                String nombre = producto.getNombre() == null ? "" : producto.getNombre().toLowerCase(Locale.ROOT);
+                String tipo = producto.getTipo() == null ? "" : producto.getTipo().toLowerCase(Locale.ROOT);
+
+                return sku.contains(filtro) || nombre.contains(filtro) || tipo.contains(filtro);
+            });
+        });
+
+        SortedList<Producto> productosOrdenados = new SortedList<>(productosFiltrados);
+        productosOrdenados.comparatorProperty().bind(tablaProductos.comparatorProperty());
+        tablaProductos.setItems(productosOrdenados);
         actualizarPanelesTipo();
         cargarProductos();
     }
@@ -181,12 +202,16 @@ public class ProductoController {
         try {
         String sku = txtSku.getText().trim();
         String nombre = txtNombre.getText().trim();
-        if (sku.isEmpty() || nombre.isEmpty()) throw new IllegalArgumentException("Ingresa el SKU y el nombre.");
-        if (cmbTipoPrenda.getValue() == null) throw new IllegalArgumentException("Selecciona el tipo de prenda.");
+        if (sku.isEmpty() || nombre.isEmpty())
+            throw new IllegalArgumentException("Ingresa el SKU y el nombre.");
+        if (cmbTipoPrenda.getValue() == null)
+            throw new IllegalArgumentException("Selecciona el tipo de prenda.");
         double precio = Double.parseDouble(txtPrecio.getText().trim());
         int stock = Integer.parseInt(txtStock.getText().trim());
-        if (precio <= 0) throw new IllegalArgumentException("El costo de adquisición debe ser mayor que cero.");
-        if (stock < 0) throw new IllegalArgumentException("El stock no puede ser negativo.");
+        if (precio <= 0)
+            throw new IllegalArgumentException("El costo de adquisición debe ser mayor que cero.");
+        if (stock < 0)
+            throw new IllegalArgumentException("El stock no puede ser negativo.");
 
         if (cmbTipoPrenda.getValue().equals("Superior")) {
             String talla = txtTallaSuperior.getText();
@@ -221,16 +246,24 @@ public class ProductoController {
     @FXML
     private void actualizarProducto() {
         try {
-        if (tablaProductos.getSelectionModel().getSelectedItem() == null) throw new IllegalArgumentException("Selecciona un producto antes de actualizar.");
-        if (cmbTipoPrenda.getValue() == null) throw new IllegalArgumentException("Selecciona el tipo de prenda.");
+        // SI NO ESTÁ SELECCIONADO
+        if (tablaProductos.getSelectionModel().getSelectedItem() == null)
+            throw new IllegalArgumentException("Selecciona un producto antes de actualizar.");
+        if (cmbTipoPrenda.getValue() == null)
+            throw new IllegalArgumentException("Selecciona el tipo de prenda.");
+
         int id = Integer.parseInt(txtId.getText());
         String sku = txtSku.getText();
         String nombre = txtNombre.getText();
         double precio = Double.parseDouble(txtPrecio.getText());
         int stock = Integer.parseInt(txtStock.getText());
-        if (nombre.trim().isEmpty()) throw new IllegalArgumentException("Ingresa el nombre del producto.");
-        if (precio <= 0) throw new IllegalArgumentException("El costo de adquisición debe ser mayor que cero.");
-        if (stock < 0) throw new IllegalArgumentException("El stock no puede ser negativo.");
+
+        if (nombre.trim().isEmpty())
+            throw new IllegalArgumentException("Ingresa el nombre del producto.");
+        if (precio <= 0)
+            throw new IllegalArgumentException("El costo de adquisición debe ser mayor que cero.");
+        if (stock < 0)
+            throw new IllegalArgumentException("El stock no puede ser negativo.");
 
         if (cmbTipoPrenda.getValue().equals("Superior")) {
             String talla = txtTallaSuperior.getText();
